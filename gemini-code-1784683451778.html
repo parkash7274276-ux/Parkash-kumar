@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARKASH MEGHWAR - Live Cricket Scores & Updates</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Get real-time live cricket scores, match updates, schedules, and news on www.parkashmeghwar.com. Stay updated with Parkash Meghwar.">
+    <meta name="keywords" content="Parkash Meghwar, Live Cricket Score, Cricket News, Match Schedule, Live Match Today">
+    <meta name="author" content="Parkash Meghwar">
+    <link rel="canonical" href="https://www.parkashmeghwar.com/">
+
+    <!-- Social Media Sharing Meta Tags (Open Graph / WhatsApp / Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.parkashmeghwar.com/">
+    <meta property="og:title" content="PARKASH MEGHWAR - Live Cricket Scores & Updates">
+    <meta property="og:description" content="Get real-time live cricket scores, match updates, schedules, and news on Parkash Meghwar.">
+    <meta property="og:image" content="https://www.parkashmeghwar.com/preview-image.jpg">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PARKASH MEGHWAR - Live Cricket Scores & Updates">
+    <meta name="twitter:description" content="Get real-time live cricket scores, match updates, schedules, and news.">
+
+    <!-- CSS Styling -->
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; }
+        header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: white; padding: 20px; text-align: center; }
+        header h1 { margin: 0; font-size: 2.5rem; letter-spacing: 2px; }
+        nav { background-color: #111; display: flex; justify-content: center; padding: 10px 0; }
+        nav a { color: white; text-decoration: none; padding: 10px 20px; font-weight: bold; }
+        nav a:hover { color: #ffcc00; }
+        .container { max-width: 1200px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .score-container { background: #eef2f3; border-left: 5px solid #ffcc00; padding: 20px; border-radius: 5px; margin-bottom: 20px; text-align: center; }
+        
+        .status-badge {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 5px 12px;
+            font-size: 0.85rem;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .refresh-btn {
+            background-color: #203a43;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        .refresh-btn:hover {
+            background-color: #ffcc00;
+            color: #111;
+        }
+
+        footer { background-color: #111; color: white; text-align: center; padding: 15px; position: relative; bottom: 0; width: 100%; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PARKASH MEGHWAR</h1>
+    <p>Your Ultimate Live Cricket Destination</p>
+</header>
+
+<nav>
+    <a href="./index.html">Home</a>
+    <a href="./matches.html">Matches</a>
+    <a href="./news.html">Cricket News</a>
+    <a href="./about.html">About Us</a>
+</nav>
+
+<div class="container">
+    <h2>⚡ Current Live Matches</h2>
+    <div class="score-container">
+        
+        <span class="status-badge" id="live-status">● Live Stream Active</span>
+        
+        <div id="cricket-score-widget">
+            <h3 id="widget-title">Cricket Score Board</h3>
+            <p id="last-updated">Last Updated: <span id="update-time">Loading...</span></p>
+            
+            <!-- Live Score Iframe -->
+            <iframe id="score-iframe" src="https://criczop.com/widget/live" width="100%" height="400" frameborder="0" style="border:none; border-radius: 8px;"></iframe>
+        </div>
+
+        <button class="refresh-btn" onclick="refreshWidget()">🔄 Refresh Score</button>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 WWW.PARKASHMEGHWAR.COM - All Rights Reserved.</p>
+</footer>
+
+<script>
+    function updateTimestamp() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString();
+        document.getElementById('update-time').innerText = timeString;
+    }
+
+    function refreshWidget() {
+        const iframe = document.getElementById('score-iframe');
+        iframe.src = iframe.src;
+        updateTimestamp();
+    }
+
+    window.onload = function() {
+        updateTimestamp();
+        setInterval(function() {
+            refreshWidget();
+        }, 60000);
+    };
+</script>
+
+</body>
+</html>
